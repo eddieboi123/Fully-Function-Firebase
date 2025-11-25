@@ -1,12 +1,27 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { IncidentReport } from './components/incident-report/incident-report';
+import { ReliefDistribution} from './components/relief-distribution/relief-distribution';
+import { EvacuationCenter } from './components/evacuation-center/evacuation-center';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [
+    CommonModule,
+    IncidentReport,
+    ReliefDistribution,
+    EvacuationCenter
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('finlab3');
+  activeTab = 'incidents';
+
+  setActiveTab(tab: string) {
+    this.activeTab = tab;
+  }
 }
+
+export default App;

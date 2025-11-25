@@ -1,0 +1,183 @@
+<div class="container">
+
+  <div class="form-card">
+    <h2>{{ isEditing ? 'Edit' : 'Add' }} Incident Report</h2>
+
+    <div class="form-group">
+      <label>Date:</label>
+      <input type="date" [(ngModel)]="formData.date">
+    </div>
+
+    <div class="form-group">
+      <label>Location:</label>
+      <input type="text" [(ngModel)]="formData.location" placeholder="Barangay or street">
+    </div>
+
+    <div class="form-group">
+      <label>Incident Type:</label>
+      <select [(ngModel)]="formData.incidentType">
+        <option value="">Select type</option>
+        <option value="Flood">Flood</option>
+        <option value="Typhoon">Typhoon</option>
+        <option value="Landslide">Landslide</option>
+        <option value="Earthquake">Earthquake</option>
+        <option value="Fire">Fire</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Damage Level:</label>
+      <select [(ngModel)]="formData.damageLevel">
+        <option value="">Select level</option>
+        <option value="Minor">Minor</option>
+        <option value="Moderate">Moderate</option>
+        <option value="Severe">Severe</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Remarks:</label>
+      <textarea [(ngModel)]="formData.remarks" rows="3" placeholder="Additional notes"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button class="save-btn" (click)="handleSubmit()">
+        {{ isEditing ? 'Update' : 'Save' }}
+      </button>
+      <button *ngIf="isEditing" class="cancel-btn" (click)="resetForm()">Cancel</button>
+    </div>
+  </div>
+
+ 
+  <div class="table-card">
+    <h2>Incident Records</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Location</th>
+          <th>Type</th>
+          <th>Damage</th>
+          <th>Remarks</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="records.length === 0">
+          <td colspan="6" class="no-records">No records found</td>
+        </tr>
+        <tr *ngFor="let record of records">
+          <td>{{ record.date }}</td>
+          <td>{{ record.location }}</td>
+          <td>{{ record.incidentType }}</td>
+          <td>{{ record.damageLevel }}</td>
+          <td>{{ record.remarks }}</td>
+          <td>
+            <button class="edit-btn" (click)="handleEdit(record)">Edit</button>
+            <button class="delete-btn" (click)="handleDelete(record.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<style>
+  .container {
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+  }
+
+  .form-card, .table-card {
+    background: #fff;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  h2 {
+    margin-bottom: 15px;
+    color: #333;
+  }
+
+  .form-group {
+    margin-bottom: 12px;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #555;
+  }
+
+  input[type="text"], input[type="date"], select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .form-actions {
+    margin-top: 15px;
+  }
+
+  .save-btn, .cancel-btn, .edit-btn, .delete-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .save-btn {
+    background: #3843b5;
+    color: #fff;
+    margin-right: 8px;
+  }
+
+  .cancel-btn {
+    background: #e74c3c;
+    color: #fff;
+  }
+
+  .edit-btn {
+    background: #3498db;
+    color: #fff;
+    margin-right: 5px;
+  }
+
+  .delete-btn {
+    background: #e74c3c;
+    color: #fff;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 8px 10px;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+  }
+
+  .no-records {
+    text-align: center;
+    padding: 15px;
+    font-style: italic;
+    color: #777;
+  }
+</style>

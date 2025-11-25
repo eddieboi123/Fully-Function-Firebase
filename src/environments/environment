@@ -1,0 +1,17 @@
+import { ApplicationConfig } from "@angular/core";
+import { initializeApp, provideFirebaseApp } from "@angular/fire/app";
+import { getFirestore, provideFirestore } from "@angular/fire/firestore";
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideFirebaseApp(() => initializeApp({
+  apiKey: "AIzaSyD2YPXXO4czpVWjzn_ryugtPq59W4Xfah8",
+  authDomain: "finlab3-30928.firebaseapp.com",
+  projectId: "finlab3-30928",
+  storageBucket: "finlab3-30928.firebasestorage.app",
+  messagingSenderId: "947992816544",
+  appId: "1:947992816544:web:3fbcc3a6bc08ce6cc612c5"
+    })),
+    provideFirestore(() => getFirestore())
+  ]
+};

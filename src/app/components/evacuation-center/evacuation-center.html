@@ -1,0 +1,177 @@
+<div class="container">
+
+   
+    <div class="form-card">
+      <h2>{{ isEditing ? 'Edit' : 'Add' }} Evacuation Center</h2>
+  
+      <div class="form-group">
+        <label>Center Name:</label>
+        <input type="text" [(ngModel)]="formData.centerName" placeholder="Enter center name">
+      </div>
+  
+      <div class="form-group">
+        <label>Barangay:</label>
+        <input type="text" [(ngModel)]="formData.barangay" placeholder="Enter barangay">
+      </div>
+  
+      <div class="form-group">
+        <label>Capacity:</label>
+        <input type="number" [(ngModel)]="formData.capacity" placeholder="Total capacity">
+      </div>
+  
+      <div class="form-group">
+        <label>Current Population:</label>
+        <input type="number" [(ngModel)]="formData.currentPopulation" placeholder="Current population">
+      </div>
+  
+      <div class="form-group">
+        <label>Status:</label>
+        <select [(ngModel)]="formData.status">
+          <option value="">Select status</option>
+          <option value="Open">Open</option>
+          <option value="Closed">Closed</option>
+          <option value="Full">Full</option>
+        </select>
+      </div>
+  
+      <div class="form-actions">
+        <button class="save-btn" (click)="handleSubmit()">
+          {{ isEditing ? 'Update' : 'Save' }}
+        </button>
+        <button *ngIf="isEditing" class="cancel-btn" (click)="resetForm()">Cancel</button>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <h2>Evacuation Centers</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Center Name</th>
+            <th>Barangay</th>
+            <th>Capacity</th>
+            <th>Current Population</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="records.length === 0">
+            <td colspan="6" class="no-records">No records found</td>
+          </tr>
+          <tr *ngFor="let record of records">
+            <td>{{ record.centerName }}</td>
+            <td>{{ record.barangay }}</td>
+            <td>{{ record.capacity }}</td>
+            <td>{{ record.currentPopulation }}</td>
+            <td>{{ record.status }}</td>
+            <td>
+              <button class="edit-btn" (click)="handleEdit(record)">Edit</button>
+              <button class="delete-btn" (click)="handleDelete(record.id)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+  </div>
+  
+  <style>
+    .container {
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+  
+    .form-card, .table-card {
+      background: #fff;
+      padding: 25px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+  
+    h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+  
+    .form-group {
+      margin-bottom: 12px;
+    }
+  
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #555;
+    }
+  
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+  
+    .form-actions {
+      margin-top: 15px;
+    }
+  
+    .save-btn, .cancel-btn, .edit-btn, .delete-btn {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  
+    .save-btn {
+      background: #3843b5;
+      color: #fff;
+      margin-right: 8px;
+    }
+  
+    .cancel-btn {
+      background: #e74c3c;
+      color: #fff;
+    }
+  
+    .edit-btn {
+      background: #3498db;
+      color: #fff;
+      margin-right: 5px;
+    }
+  
+    .delete-btn {
+      background: #e74c3c;
+      color: #fff;
+    }
+  
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+  
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px 10px;
+      text-align: left;
+    }
+  
+    th {
+      background: #f0f0f0;
+    }
+  
+    .no-records {
+      text-align: center;
+      padding: 15px;
+      font-style: italic;
+      color: #777;
+    }
+  
+    tr:hover {
+      background-color: #f9f9f9;
+    }
+  </style>
+  
